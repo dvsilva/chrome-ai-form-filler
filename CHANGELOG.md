@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 — 2026-11-20
+
+### Changed
+
+- Simplified the extension icon again by removing the sparkle and reducing it to a two-field form mark.
+
 ## 0.2.2 — 2026-11-20
 
 ### Changed

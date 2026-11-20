@@ -58,6 +58,7 @@ Create an independent Chrome extension project that reads fields from the active
 - Extension icon: generated and packaged PNG assets at 16, 32, 48, and 128 pixels; Manifest V3 icon checks pass.
 - UI refinement: the run rail is now a real four-step tab flow with progressive unlocks, a final apply confirmation panel, keyboard-visible focus, and provenance badges for `IA`, `Faker local`, and `Editado por você`.
 - Icon refinement: replaced the detailed document mark with a simpler two-field form mark and regenerated all Chrome icon sizes.
+- Icon refinement follow-up: removed the sparkle entirely and reduced the mark to a single rounded form outline with two lines.
 
 ## Risks and blockers
 
