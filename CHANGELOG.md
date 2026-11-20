@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — 2026-11-20
+
+### Changed
+
+- Replaced the extension icon with a simpler form mark optimized for small Chrome toolbar sizes.
+
 ## 0.2.1 — 2026-11-20
 
 ### Changed
