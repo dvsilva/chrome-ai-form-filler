@@ -16,11 +16,20 @@ This repository is in project initialization and discovery. The extension implem
 
 The proposed generation model is hybrid: the AI classifies a field into a typed generation intent and constraints, while a local Faker-style adapter (candidate: `@faker-js/faker`) generates synthetic values. This keeps common data types deterministic and reduces the need to send real personal data to the provider. The package and supported type vocabulary will be selected during specification.
 
-The first slice will target locally loaded unpacked extensions in Chrome. Provider credentials, supported providers, allowed origins, and submission behavior remain discovery decisions.
+The first slice targets a locally loaded unpacked extension in Chrome and ships an OpenAI-compatible provider adapter. The default host permission is limited to `https://api.openai.com/*`; other compatible endpoints need a deliberate permission change before use.
 
 ## Development
 
-The build and test commands will be added after the runtime and implementation stack are selected. Until then, the source examples are kept as read-only references:
+Install dependencies and build the unpacked extension:
+
+```powershell
+npm install
+npm test
+npm run check
+npm run build
+```
+
+Load `dist/` from `chrome://extensions` with Developer mode enabled. Configure the provider from the extension options, or leave the key empty to use local synthetic generation. The source examples are kept as read-only references:
 
 - `the reference repository`
 - `the reference repository`
