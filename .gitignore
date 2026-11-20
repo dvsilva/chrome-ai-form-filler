@@ -8,3 +8,5 @@ coverage/
 *.key
 *.p12
 *.zip
+.tmp/
+.chrome-test-profile/
