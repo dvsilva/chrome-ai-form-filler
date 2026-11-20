@@ -7,6 +7,7 @@ test("uses local typed generation when no provider key is configured", async () 
   assert.equal(item.label, "E-mail");
   assert.match(item.value, /@/);
   assert.equal(item.generator, "internet.email");
+  assert.equal(item.source, "faker");
 });
 
 test("uses the OpenRouter adapter with free-model routing headers", async () => {

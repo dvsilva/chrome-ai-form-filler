@@ -4,9 +4,34 @@ import { getProvider } from "./shared/providers.js";
 const $ = (id) => document.getElementById(id);
 let fields = [];
 let plan = [];
+let currentStep = 1;
+const completedSteps = new Set();
 
 function message(text, kind = "") { $("message").textContent = text; $("message").className = `message ${kind}`; }
 function send(type, payload = {}) { return new Promise((resolve) => chrome.runtime.sendMessage({ type, ...payload }, resolve)); }
+
+function setStep(step) {
+  if (step > 1 && !completedSteps.has(step - 1)) return;
+  currentStep = step;
+  document.querySelectorAll("[data-step-panel]").forEach((panel) => panel.classList.toggle("hidden", Number(panel.dataset.stepPanel) !== step));
+  document.querySelectorAll(".step-tab").forEach((tab) => {
+    const tabStep = Number(tab.dataset.step);
+    tab.classList.toggle("active", tabStep === step);
+    tab.classList.toggle("complete", completedSteps.has(tabStep));
+    tab.setAttribute("aria-selected", String(tabStep === step));
+  });
+}
+
+function enableStep(step) {
+  const tab = document.querySelector(`[data-step="${step}"]`);
+  if (tab) tab.disabled = false;
+}
+
+function sourceLabel(source) {
+  return { ai: "IA", faker: "Faker local", manual: "Editado por você" }[source] || "Indefinido";
+}
+
+function sourceClass(source) { return `source-${source || "unknown"}`; }
 
 async function inspect() {
   message("Lendo controles visíveis da página…");
@@ -17,6 +42,7 @@ async function inspect() {
   $("field-count").textContent = `${fields.length} ${fields.length === 1 ? "campo" : "campos"}`;
   $("field-list").innerHTML = fields.map((field) => `<label class="field-row"><input type="checkbox" data-field-id="${field.id}" checked><span class="field-meta"><strong>${escapeHtml(field.label)}</strong><span>${field.type}${field.required ? " · obrigatório" : ""}${field.hasValue ? " · já preenchido" : ""}</span></span></label>`).join("") || `<div class="card">Nenhum campo seguro encontrado.</div>`;
   $("generate").disabled = !fields.length;
+  if (fields.length) { completedSteps.add(1); enableStep(2); setStep(2); }
   message(fields.length ? "Selecione os campos e gere uma proposta." : "A página não possui campos seguros.", fields.length ? "ok" : "");
 }
 
@@ -31,8 +57,8 @@ async function generate() {
   plan = response.plan;
   $("plan-section").classList.remove("hidden");
   $("plan-badge").textContent = `${plan.length} alterações`;
-  $("plan-list").innerHTML = plan.map((item, index) => `<label class="plan-row"><strong>${escapeHtml(item.label)}</strong><small>${item.generator ? `gerado por ${escapeHtml(item.generator)}` : "retorno da IA"} · confiança ${Math.round(item.confidence * 100)}%</small><input data-plan-index="${index}" value="${escapeAttr(item.value)}" aria-label="Valor para ${escapeAttr(item.label)}"></label>`).join("");
-  $("apply").disabled = !plan.length; message("Revise cada valor. Nada foi alterado na página ainda.", "ok");
+  $("plan-list").innerHTML = plan.map((item, index) => `<label class="plan-row"><div class="plan-title"><strong>${escapeHtml(item.label)}</strong><span class="source-badge ${sourceClass(item.source)}">${sourceLabel(item.source)}</span></div><small>${item.generator ? `gerador ${escapeHtml(item.generator)}` : item.reason ? escapeHtml(item.reason) : "resposta direta"} · confiança ${Math.round(item.confidence * 100)}%</small><input data-plan-index="${index}" value="${escapeAttr(item.value)}" aria-label="Valor para ${escapeAttr(item.label)}"></label>`).join("");
+  $("to-apply").disabled = !plan.length; completedSteps.add(2); enableStep(3); setStep(3); message("Revise cada valor. A origem aparece ao lado de cada valor.", "ok");
 }
 
 async function apply() {
@@ -40,6 +66,7 @@ async function apply() {
   $("apply").disabled = true; message("Aplicando valores selecionados…");
   const response = await send("apply", { plan: edited });
   if (!response?.ok) { $("apply").disabled = false; return message(response?.error || "Não foi possível aplicar.", "error"); }
+  completedSteps.add(4); setStep(4);
   message(`${response.result.applied} campo(s) preenchido(s). Nenhum formulário foi enviado.`, "ok");
 }
 
@@ -49,7 +76,16 @@ function escapeAttr(value) { return escapeHtml(value); }
 $("instruction").value = (await getSettings()).defaultInstruction;
 $("inspect").addEventListener("click", inspect);
 $("generate").addEventListener("click", generate);
+$("to-apply").addEventListener("click", () => { completedSteps.add(3); enableStep(4); $("apply").disabled = false; setStep(4); message("Confira a confirmação final antes de alterar a página.", "ok"); });
 $("apply").addEventListener("click", apply);
+document.querySelectorAll(".step-tab").forEach((tab) => tab.addEventListener("click", () => setStep(Number(tab.dataset.step))));
+document.addEventListener("input", (event) => {
+  const index = event.target.dataset?.planIndex;
+  if (index === undefined || !plan[index]) return;
+  plan[index].source = "manual";
+  const badge = event.target.closest(".plan-row")?.querySelector(".source-badge");
+  if (badge) { badge.className = `source-badge ${sourceClass("manual")}`; badge.textContent = sourceLabel("manual"); }
+});
 $("settings").addEventListener("click", () => chrome.runtime.openOptionsPage());
 $("options").addEventListener("click", () => chrome.runtime.openOptionsPage());
 getSettings().then((settings) => { const provider = getProvider(settings.providerId); $("provider-status").textContent = settings.apiKey ? `${provider.label} · ${settings.model}` : "Modo local disponível · IA não configurada"; });

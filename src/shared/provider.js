@@ -12,6 +12,7 @@ export async function generatePlan({ settings, instruction, fields, preferLocal 
       value: "",
       generator: generatorForField(field),
       confidence: 1,
+      source: "faker",
       reason: "Valor sintético gerado localmente."
     })), { preferLocal: true });
   }
