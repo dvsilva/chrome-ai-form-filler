@@ -2,7 +2,7 @@
 
 ## State
 
-`RELEASE`
+`ACCEPTANCE`
 
 ## Request
 
@@ -50,17 +50,19 @@ Create an independent Chrome extension project that reads fields from the active
 - `npm audit --omit=dev`: 0 vulnerabilities after upgrading `@faker-js/faker` to 10.6.0.
 - Source `node --check`: all JavaScript files passing.
 - GitHub remote: `https://github.com/dvsilva/chrome-ai-form-filler.git`, private, default branch `main`; source pushed successfully.
+- GitHub release: `v0.1.0` published with `chrome-ai-form-filler-v0.1.0.zip`.
+- Chrome headless rendered `fixtures/basic-form.html` and exposed the expected form controls.
 
 ## Risks and blockers
 
 - External AI requests may expose page data or credentials.
 - Page content can contain prompt-injection instructions.
 - Incorrect or stale AI results can target the wrong field.
-- Release tag and artifact publication remain to be completed.
+- Manual browser acceptance remains: load `dist/` as an unpacked extension, inspect the fixture, generate locally, review/edit, apply, and verify that the password is excluded and the form is not submitted.
 - Generated data must remain clearly synthetic and must not be mistaken for user-provided facts.
 
 ## Handoff
 
 - Accountable next owner: Product Analyst with Architect support.
-- Next gate: `RELEASE`, then `ACCEPTANCE`.
-- Remaining release condition: publish `v0.1.0` with the built ZIP and record the GitHub release evidence.
+- Next gate: `ACCEPTANCE`.
+- Remaining condition: obtain the manual Chrome interaction evidence above; do not mark the work item `DONE` until it is captured or explicitly accepted as a limitation by the accountable owner.
