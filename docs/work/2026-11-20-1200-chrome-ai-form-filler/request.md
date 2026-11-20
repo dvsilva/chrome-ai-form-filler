@@ -56,6 +56,7 @@ Create an independent Chrome extension project that reads fields from the active
 - Manual Chrome acceptance on `http://127.0.0.1:8765/fixtures/basic-form.html`: popup rendered the four-step flow; inspection reported 5 safe fields and excluded `input[type=password]`; local generation produced 5 typed Faker values; apply filled name, email, phone, date, and notes; password remained empty; no form submission occurred; popup reported `5 campo(s) preenchido(s). Nenhum formulário foi enviado.`
 - Provider implementation: options UI now selects OpenRouter, OpenAI, or a custom OpenAI-compatible endpoint; OpenRouter uses `openrouter/free` by default and sends provider-specific headers; a contract test verifies the OpenRouter request.
 - Extension icon: generated and packaged PNG assets at 16, 32, 48, and 128 pixels; Manifest V3 icon checks pass.
+- UI refinement: the run rail is now a real four-step tab flow with progressive unlocks, a final apply confirmation panel, keyboard-visible focus, and provenance badges for `IA`, `Faker local`, and `Editado por você`.
 
 ## Risks and blockers
 

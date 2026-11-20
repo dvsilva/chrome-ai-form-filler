@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 — 2026-11-20
+
+### Changed
+
+- Replaced the decorative run rail with real, keyboard-accessible step tabs.
+- Step tabs unlock progressively after inspection, generation, and review.
+- Added a dedicated final confirmation step before applying values.
+- Added visible provenance badges for AI, local Faker, and user-edited values.
+
 ## 0.2.0 — 2026-11-20
 
 ### Added
