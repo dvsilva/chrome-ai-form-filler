@@ -2,7 +2,7 @@
 
 ## State
 
-`BLOCKED`
+`RELEASE`
 
 ## Request
 
@@ -13,7 +13,7 @@ Create an independent Chrome extension project that reads fields from the active
 - New independent project at `F:\code\chrome-ai-form-filler`.
 - Local Git history and project-owned README/documentation.
 - Read-only inspection of the two supplied Chrome extension examples.
-- No GitHub repository creation, remote configuration, push, or product implementation in this gate.
+- GitHub repository creation, remote configuration, push, and product implementation are now authorized by the accountable owner.
 
 ## Discovery decisions and assumptions
 
@@ -39,18 +39,28 @@ Create an independent Chrome extension project that reads fields from the active
 - Reference manifests parsed successfully as JSON.
 - Reference JavaScript syntax checked with `node --check`.
 - Available local tools observed: Node `v24.15.0`, npm `11.12.1`, Git `2.54.0.windows.1`.
-- No project build/test command exists yet.
+- Project build, check, and test commands are now defined in `package.json`.
+
+## Implementation evidence
+
+- `npm install` completed and `package-lock.json` committed.
+- `npm test`: 6 passing.
+- `npm run check`: Manifest V3 and least-privilege checks passing.
+- `npm run build`: `dist/` generated with popup, options, service worker, manifest, and CSS assets.
+- `npm audit --omit=dev`: 0 vulnerabilities after upgrading `@faker-js/faker` to 10.6.0.
+- Source `node --check`: all JavaScript files passing.
+- GitHub remote: `https://github.com/dvsilva/chrome-ai-form-filler.git`, private, default branch `main`; source pushed successfully.
 
 ## Risks and blockers
 
 - External AI requests may expose page data or credentials.
 - Page content can contain prompt-injection instructions.
 - Incorrect or stale AI results can target the wrong field.
-- A confirmed GitHub remote is unavailable, so remote persistence is blocked. Unblock by providing an authorized GitHub repository/remote or explicitly accepting local-only persistence for this gate.
+- Release tag and artifact publication remain to be completed.
 - Generated data must remain clearly synthetic and must not be mistaken for user-provided facts.
 
 ## Handoff
 
 - Accountable next owner: Product Analyst with Architect support.
-- Next gate after unblock: `SPECIFICATION`.
-- Unblock conditions: provide an authorized GitHub remote (or record explicit local-only exception), then record provider/credential/data boundary, domain scope, supported field types, overwrite/confirmation behavior, typed-generation vocabulary, strict schemas, and fixture-based acceptance scenarios.
+- Next gate: `RELEASE`, then `ACCEPTANCE`.
+- Remaining release condition: publish `v0.1.0` with the built ZIP and record the GitHub release evidence.
