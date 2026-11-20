@@ -1,5 +1,15 @@
 # Initial Understanding Package
 
+> Historical discovery record. The project is now implemented and published as `v0.2.4`; use the [user guide](../USER-GUIDE.md), [data-handling guide](../DATA-HANDLING.md), and [release record](../release.md) for current behavior and evidence.
+
+## Current status
+
+- Independent MV3 extension implemented at `the project directory`.
+- Providers: OpenRouter, OpenAI, and custom OpenAI-compatible endpoint.
+- Local synthetic generation: `@faker-js/faker` with visible provenance labels.
+- Current release: `v0.2.4`, published to `https://github.com/dvsilva/chrome-ai-form-filler`.
+- Current gate: `DONE`; the latest release includes the transparent minimal icon and the four-step tab flow.
+
 ## Identity and scope
 
 - Project name and absolute path: Chrome AI Form Filler — `the project directory`

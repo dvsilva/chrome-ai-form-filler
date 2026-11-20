@@ -1,26 +1,79 @@
-# Chrome AI Form Filler
+<div align="center">
+  <img src="public/icons/icon-128.png" width="96" height="96" alt="Chrome AI Form Filler icon">
+  <h1>Chrome AI Form Filler</h1>
+  <p><strong>Turn any visible web form into a reviewed, coherent completion plan.</strong></p>
+  <p>Chrome Manifest V3 · OpenRouter · OpenAI · Faker.js · Privacy-first by default</p>
+  <p>
+    <a href="https://github.com/dvsilva/chrome-ai-form-filler/releases/latest">Latest release</a>
+    · <a href="https://github.com/dvsilva/chrome-ai-form-filler/releases/download/v0.2.4/chrome-ai-form-filler-v0.2.4.zip">Download v0.2.4</a>
+    · <a href="docs/USER-GUIDE.md">User guide</a>
+  </p>
+</div>
 
-Chrome Manifest V3 extension that inspects a web form, prepares a structured prompt for a configured AI provider, and uses the validated response to fill compatible fields with the user's confirmation.
+> A safety-first Chrome extension for QA, test data, and repetitive form completion. Inspect fields, generate a proposal, review every value, and apply only when you are ready.
 
-## Project status
+## Why this exists
 
-The `0.2.0` MVP is implemented and published as an unpacked Chrome extension.
+Form filling should be fast without becoming opaque. Chrome AI Form Filler keeps the decision in the user's hands:
 
-## Planned first slice
+```text
+Inspect → Generate → Review → Apply
+```
 
-1. Detect visible, editable form controls without collecting passwords or hidden fields by default.
-2. Let the user choose an AI provider, model, endpoint, and prompt policy locally.
-3. Show the extracted field context and generated prompt before sending it.
-4. Validate the AI response against a strict field/value schema.
-5. Preview proposed values and fill only after explicit user confirmation.
+The extension excludes passwords and other sensitive controls by default, shows the source of every value, and never submits the form automatically.
 
-The proposed generation model is hybrid: the AI classifies a field into a typed generation intent and constraints, while a local Faker-style adapter (candidate: `@faker-js/faker`) generates synthetic values. This keeps common data types deterministic and reduces the need to send real personal data to the provider. The package and supported type vocabulary will be selected during specification.
+## Highlights
 
-The extension ships explicit provider adapters for OpenRouter and OpenAI, plus a custom OpenAI-compatible endpoint option. OpenRouter defaults to `openrouter/free`, which routes requests to an available free model. Free model availability and rate limits are controlled by OpenRouter.
+| Capability | What it does |
+| --- | --- |
+| Safe inspection | Reads visible `input`, `textarea`, and `select` controls from the active tab. |
+| AI providers | Supports OpenRouter, OpenAI, and any OpenAI-compatible custom endpoint. |
+| Free models | Uses OpenRouter's `openrouter/free` router by default. |
+| Local generation | Uses typed `@faker-js/faker` generators when no API key is configured or local mode is preferred. |
+| Reviewable output | Gives every field an editable preview before touching the page. |
+| Provenance | Labels values as `AI`, `Faker local`, or `Edited by you`. |
+| Browser-safe apply | Dispatches input/change events and never submits the form. |
+| Least privilege | Uses `activeTab`, `scripting`, and narrow provider host permissions instead of `<all_urls>`. |
 
-## Development
+## Install the released extension
 
-Install dependencies and build the unpacked extension:
+1. Download [`chrome-ai-form-filler-v0.2.4.zip`](https://github.com/dvsilva/chrome-ai-form-filler/releases/download/v0.2.4/chrome-ai-form-filler-v0.2.4.zip).
+2. Extract the archive to a local folder.
+3. Open `chrome://extensions` in Chrome.
+4. Enable **Developer mode**.
+5. Select **Load unpacked** and choose the extracted folder.
+6. Pin the extension and open it on an HTTP(S) page containing a form.
+
+## Configure a provider
+
+Open the extension settings from the gear button or **Configurar IA**.
+
+### OpenRouter
+
+1. Select **OpenRouter**.
+2. Paste an OpenRouter API key into the local settings page.
+3. Keep `openrouter/free` to let OpenRouter choose an available free model, or select a listed model.
+4. For another model, choose **Outro model ID…** and enter its model ID.
+5. Save, then return to the popup.
+
+OpenRouter free models are rate-limited and their availability changes over time. The extension does not promise a specific free model; it sends the selected model ID to OpenRouter.
+
+### OpenAI or another compatible service
+
+Select **OpenAI** for the official endpoint, or **Outro endpoint compatível** for a service that implements the OpenAI Chat Completions contract. Custom endpoints also need a matching host permission in `public/manifest.json` before a production build can call them.
+
+## Use the four-step flow
+
+1. **Inspect** — read the visible safe controls on the active tab.
+2. **Generate** — choose local Faker generation or let the configured provider prepare a plan.
+3. **Review** — edit values and verify the provenance badge beside each field.
+4. **Apply** — confirm once more; the page changes, but its form is not submitted.
+
+The step tabs unlock progressively. Completed steps remain available so you can move back without losing the current proposal.
+
+## Local development
+
+Requirements: Node.js 20+ and npm.
 
 ```powershell
 npm install
@@ -29,20 +82,50 @@ npm run check
 npm run build
 ```
 
-Load `dist/` from `chrome://extensions` with Developer mode enabled. Configure the provider from the extension options, or leave the key empty to use local synthetic generation. The source examples are kept as read-only references:
+Load the generated `dist/` directory as an unpacked extension. The fixture at [`fixtures/basic-form.html`](fixtures/basic-form.html) is useful for a safe local smoke test.
 
-- `the reference repository`
-- `the reference repository`
+## Architecture at a glance
 
-### OpenRouter setup
+```text
+Popup UI
+  ├─ inspect → service worker → activeTab + scripting → field descriptors
+  ├─ generate → provider adapter or local Faker → validated plan
+  ├─ review → editable values + provenance
+  └─ apply → service worker → framework-compatible DOM events
+```
 
-1. Open the extension options and select **OpenRouter**.
-2. Create an API key in your OpenRouter account and paste it into the local settings form.
-3. Keep `openrouter/free` to let OpenRouter choose an available free model, or select a listed model / enter any supported model ID.
-4. Save the settings and use the normal inspect → generate → review → apply flow.
+The provider registry lives in `src/shared/providers.js`; request behavior lives in `src/shared/provider.js`. The browser flow stays provider-neutral.
 
-OpenRouter uses the OpenAI-compatible Chat Completions endpoint. The extension sends only the selected field metadata and instruction. Do not use the provider mode with secrets or personal data that you do not want to transmit to that provider.
+Read the detailed [provider architecture](docs/PROVIDER-ARCHITECTURE.md) before adding another model vendor.
 
-## Safety boundary
+## Privacy and safety boundary
 
-The extension must not submit forms automatically in the initial slice. It must exclude passwords, hidden inputs, files, and sensitive page content unless the user explicitly includes them. Provider requests and stored configuration need a documented data-handling policy before implementation.
+- Password, hidden, file, and sensitive-marker controls are excluded by default.
+- Only selected field metadata and the user's instruction are sent to an external provider.
+- API keys are stored in `chrome.storage.local` and are never written into the page.
+- AI output is parsed and validated against inspected field IDs before it can reach the page.
+- The extension does not submit forms automatically.
+- Synthetic values are visibly identified as local Faker output or AI output.
+
+Read the complete [data-handling guide](docs/DATA-HANDLING.md) before using an external provider with real data.
+
+## Documentation map
+
+- [User guide](docs/USER-GUIDE.md) — installation, configuration, and daily workflow.
+- [Data handling](docs/DATA-HANDLING.md) — what stays local, what may leave the browser, and operational guardrails.
+- [MVP specification](docs/MVP-SPECIFICATION.md) — behavior and acceptance criteria.
+- [Provider architecture](docs/PROVIDER-ARCHITECTURE.md) — adapter contract and extension points.
+- [Release record](docs/release.md) — verification evidence for the published artifact.
+- [Project work item](docs/work/2026-11-20-1200-chrome-ai-form-filler/request.md) — decisions, evidence, and handoff state.
+
+## Release
+
+Current release: **v0.2.4**
+
+- [GitHub repository](https://github.com/dvsilva/chrome-ai-form-filler)
+- [Release page](https://github.com/dvsilva/chrome-ai-form-filler/releases/tag/v0.2.4)
+- [Download ZIP](https://github.com/dvsilva/chrome-ai-form-filler/releases/download/v0.2.4/chrome-ai-form-filler-v0.2.4.zip)
+
+## License
+
+This repository is currently private and does not declare a public open-source license.
