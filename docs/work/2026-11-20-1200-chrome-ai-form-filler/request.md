@@ -24,6 +24,7 @@ Create an independent Chrome extension project that reads fields from the active
 - Start with least-privilege browser access; `<all_urls>` is not justified yet.
 - Proposed typed-generation design: the AI maps a field to a safe generation intent and constraints; a local adapter backed by a Faker-style library generates the value and applies deterministic seeding when tests need reproducibility.
 - The provider, credential strategy, target domains, control matrix, overwrite policy, build/test stack, and exact Faker package/version remain open decisions.
+- Provider decision for the next slice: use a registry with explicit OpenRouter, OpenAI, and custom OpenAI-compatible adapters. OpenRouter defaults to `openrouter/free`; API keys remain local in extension storage.
 
 ## Evidence and outputs
 
@@ -50,9 +51,11 @@ Create an independent Chrome extension project that reads fields from the active
 - `npm audit --omit=dev`: 0 vulnerabilities after upgrading `@faker-js/faker` to 10.6.0.
 - Source `node --check`: all JavaScript files passing.
 - GitHub remote: `https://github.com/dvsilva/chrome-ai-form-filler.git`, private, default branch `main`; source pushed successfully.
-- GitHub release: `v0.1.0` published with `chrome-ai-form-filler-v0.1.0.zip`.
+- GitHub releases: `v0.1.0` and `v0.2.0`; the latest release includes `chrome-ai-form-filler-v0.2.0.zip`.
 - Chrome headless rendered `fixtures/basic-form.html` and exposed the expected form controls.
 - Manual Chrome acceptance on `http://localhost:8765/fixtures/basic-form.html`: popup rendered the four-step flow; inspection reported 5 safe fields and excluded `input[type=password]`; local generation produced 5 typed Faker values; apply filled name, email, phone, date, and notes; password remained empty; no form submission occurred; popup reported `5 campo(s) preenchido(s). Nenhum formulário foi enviado.`
+- Provider implementation: options UI now selects OpenRouter, OpenAI, or a custom OpenAI-compatible endpoint; OpenRouter uses `openrouter/free` by default and sends provider-specific headers; a contract test verifies the OpenRouter request.
+- Extension icon: generated and packaged PNG assets at 16, 32, 48, and 128 pixels; Manifest V3 icon checks pass.
 
 ## Risks and blockers
 

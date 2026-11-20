@@ -1,5 +1,6 @@
 import { buildPrompt, parseJsonResponse, validatePlan } from "./prompt.js";
 import { resolvePlanValues } from "./generator.js";
+import { getProvider } from "./providers.js";
 
 export async function generatePlan({ settings, instruction, fields, preferLocal }) {
   if (!settings.apiKey) {
@@ -15,15 +16,24 @@ export async function generatePlan({ settings, instruction, fields, preferLocal 
     })), { preferLocal: true });
   }
 
-  const response = await fetch(settings.endpoint, {
+  const provider = getProvider(settings.providerId);
+  const endpoint = settings.endpoint || provider.endpoint;
+  if (!endpoint) throw new Error("Configure o endpoint do provedor.");
+  const headers = { "Content-Type": "application/json", Authorization: `Bearer ${settings.apiKey}` };
+  if (provider.id === "openrouter") {
+    headers["HTTP-Referer"] = "https://github.com/dvsilva/chrome-ai-form-filler";
+    headers["X-Title"] = "Chrome AI Form Filler";
+  }
+  const requestBody = {
+    model: settings.model || provider.models[0]?.id,
+    temperature: 0.2,
+    messages: [{ role: "system", content: buildPrompt({ instruction, fields }) }]
+  };
+  if (provider.id !== "openrouter") requestBody.response_format = { type: "json_object" };
+  const response = await fetch(endpoint, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${settings.apiKey}` },
-    body: JSON.stringify({
-      model: settings.model,
-      temperature: 0.2,
-      response_format: { type: "json_object" },
-      messages: [{ role: "system", content: buildPrompt({ instruction, fields }) }]
-    })
+    headers,
+    body: JSON.stringify(requestBody)
   });
   if (!response.ok) throw new Error(`Provider respondeu HTTP ${response.status}.`);
   const payload = await response.json();
