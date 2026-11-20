@@ -1,6 +1,9 @@
+import { providerDefaults } from "./providers.js";
+
 const DEFAULTS = {
-  endpoint: "https://api.openai.com/v1/chat/completions",
-  model: "gpt-4o-mini",
+  providerId: "openrouter",
+  endpoint: "https://openrouter.ai/api/v1/chat/completions",
+  model: "openrouter/free",
   apiKey: "",
   defaultInstruction: "Preencha este formulário com dados sintéticos coerentes para um teste.",
   preferLocal: true
@@ -12,7 +15,8 @@ export async function getSettings() {
 }
 
 export async function saveSettings(settings) {
-  await chrome.storage.local.set({ ...DEFAULTS, ...settings });
+  const provider = providerDefaults(settings.providerId || DEFAULTS.providerId);
+  await chrome.storage.local.set({ ...DEFAULTS, ...provider, ...settings });
 }
 
 export { DEFAULTS };

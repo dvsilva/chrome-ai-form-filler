@@ -10,6 +10,7 @@ await cp(resolve(root, "src/popup.html"), resolve(out, "popup.html"));
 await cp(resolve(root, "src/popup.css"), resolve(out, "popup.css"));
 await cp(resolve(root, "src/options.html"), resolve(out, "options.html"));
 await cp(resolve(root, "src/options.css"), resolve(out, "options.css"));
+await cp(resolve(root, "public/icons"), resolve(out, "icons"), { recursive: true });
 await Promise.all([
   ["src/service-worker.js", "service-worker.js"],
   ["src/popup.js", "popup.js"],

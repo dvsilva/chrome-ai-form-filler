@@ -1,4 +1,5 @@
 import { getSettings } from "./shared/storage.js";
+import { getProvider } from "./shared/providers.js";
 
 const $ = (id) => document.getElementById(id);
 let fields = [];
@@ -51,4 +52,4 @@ $("generate").addEventListener("click", generate);
 $("apply").addEventListener("click", apply);
 $("settings").addEventListener("click", () => chrome.runtime.openOptionsPage());
 $("options").addEventListener("click", () => chrome.runtime.openOptionsPage());
-getSettings().then((settings) => { $("provider-status").textContent = settings.apiKey ? `IA configurada · ${settings.model}` : "Modo local disponível · IA não configurada"; });
+getSettings().then((settings) => { const provider = getProvider(settings.providerId); $("provider-status").textContent = settings.apiKey ? `${provider.label} · ${settings.model}` : "Modo local disponível · IA não configurada"; });

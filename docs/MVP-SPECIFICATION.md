@@ -31,12 +31,20 @@ The provider receives a system prompt that treats page content as untrusted data
 
 The extension rejects unknown or duplicated IDs, non-string/non-boolean values, sensitive targets, and malformed JSON. A generator intent is resolved locally through `@faker-js/faker` when local generation is enabled.
 
+Provider adapters currently include:
+
+- OpenRouter, defaulting to `openrouter/free` and supporting curated free model IDs plus custom model IDs.
+- OpenAI, defaulting to `gpt-4o-mini`.
+- Custom OpenAI-compatible endpoint for future providers that implement the same Chat Completions contract.
+
+The options page is the provider interface. It owns provider selection, model selection, custom model IDs, endpoint, API key, and local-generation preference. Provider-specific request headers and defaults stay in `src/shared/provider.js` and `src/shared/providers.js` so adding another provider does not change the form workflow.
+
 ## Permissions
 
 - `activeTab`: grants page access only after the user invokes the extension.
 - `scripting`: runs the bounded inspection and fill functions in the active tab.
 - `storage`: stores provider settings locally.
-- `https://api.openai.com/*`: permits the default OpenAI-compatible provider request. Other endpoints require an explicit manifest permission change.
+- `https://api.openai.com/*` and `https://openrouter.ai/*`: permit the built-in provider requests. Other endpoints require an explicit manifest permission change.
 
 There is no `<all_urls>` permission, no content script running on every page, and no automatic submit capability.
 

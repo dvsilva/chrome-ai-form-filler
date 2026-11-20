@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0 — 2026-11-20
+
+### Added
+
+- OpenRouter provider adapter with `openrouter/free` as the default free-model router.
+- OpenAI provider adapter and generic custom OpenAI-compatible endpoint option.
+- Provider/model configuration interface with curated model choices and custom model IDs.
+- Generated extension icon in the Chrome-required 16, 32, 48, and 128 pixel sizes.
+- OpenRouter request contract test and expanded provider permission checks.
+
+### Changed
+
+- The default provider is now OpenRouter so a configured key can use free models immediately.
+- Manifest and release version advanced to `0.2.0`.
+
 ## 0.1.0 — 2026-11-20
 
 ### Added
