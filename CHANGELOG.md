@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 — 2026-11-20
+
+### Changed
+
+- Rebuilt the icon as a transparent, flat SVG geometry and regenerated crisp PNG sizes without background or glow.
+
 ## 0.2.3 — 2026-11-20
 
 ### Changed

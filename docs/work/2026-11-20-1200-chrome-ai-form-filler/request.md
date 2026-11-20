@@ -59,6 +59,7 @@ Create an independent Chrome extension project that reads fields from the active
 - UI refinement: the run rail is now a real four-step tab flow with progressive unlocks, a final apply confirmation panel, keyboard-visible focus, and provenance badges for `IA`, `Faker local`, and `Editado por você`.
 - Icon refinement: replaced the detailed document mark with a simpler two-field form mark and regenerated all Chrome icon sizes.
 - Icon refinement follow-up: removed the sparkle entirely and reduced the mark to a single rounded form outline with two lines.
+- Icon refinement final: replaced the raster background with a transparent flat SVG source and regenerated PNG sizes with no glow.
 
 ## Risks and blockers
 
