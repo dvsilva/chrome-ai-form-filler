@@ -2,7 +2,7 @@
 
 ## State
 
-`DISCOVERY`
+`BLOCKED`
 
 ## Request
 
@@ -46,11 +46,11 @@ Create an independent Chrome extension project that reads fields from the active
 - External AI requests may expose page data or credentials.
 - Page content can contain prompt-injection instructions.
 - Incorrect or stale AI results can target the wrong field.
-- A confirmed GitHub remote is unavailable, so remote persistence is blocked.
+- A confirmed GitHub remote is unavailable, so remote persistence is blocked. Unblock by providing an authorized GitHub repository/remote or explicitly accepting local-only persistence for this gate.
 - Generated data must remain clearly synthetic and must not be mistaken for user-provided facts.
 
 ## Handoff
 
 - Accountable next owner: Product Analyst with Architect support.
-- Next gate: `SPECIFICATION`.
-- Unblock condition: record provider/credential/data boundary, domain scope, supported field types, overwrite/confirmation behavior, typed-generation vocabulary, strict schemas, and fixture-based acceptance scenarios.
+- Next gate after unblock: `SPECIFICATION`.
+- Unblock conditions: provide an authorized GitHub remote (or record explicit local-only exception), then record provider/credential/data boundary, domain scope, supported field types, overwrite/confirmation behavior, typed-generation vocabulary, strict schemas, and fixture-based acceptance scenarios.
