@@ -7,8 +7,8 @@
 3. The extension reads visible `input`, `textarea`, and `select` controls from the active tab.
 4. Passwords, hidden/file controls, disabled/readonly targets, and names containing sensitive markers are excluded.
 5. The user selects **Gerar valores**. With an API key, the service worker sends only field descriptors and the instruction to the configured OpenAI-compatible endpoint. Without one, local Faker generation is used.
-6. The popup shows a per-field editable preview with confidence and generator/provider provenance.
-7. The user edits or unchecks values and selects **Aplicar valores selecionados**.
+6. The popup shows a per-field editable preview with confidence and visible provenance (`AI`, `Faker local`, or `Editado por você`).
+7. Progressive step tabs unlock the review and final confirmation stages; the user edits values and selects **Aplicar valores selecionados**.
 8. The extension updates the current fields and dispatches framework-compatible events. It never submits the form.
 
 ## Provider contract
