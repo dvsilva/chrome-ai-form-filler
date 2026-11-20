@@ -57,6 +57,7 @@ Create an independent Chrome extension project that reads fields from the active
 - Provider implementation: options UI now selects OpenRouter, OpenAI, or a custom OpenAI-compatible endpoint; OpenRouter uses `openrouter/free` by default and sends provider-specific headers; a contract test verifies the OpenRouter request.
 - Extension icon: generated and packaged PNG assets at 16, 32, 48, and 128 pixels; Manifest V3 icon checks pass.
 - UI refinement: the run rail is now a real four-step tab flow with progressive unlocks, a final apply confirmation panel, keyboard-visible focus, and provenance badges for `IA`, `Faker local`, and `Editado por você`.
+- Icon refinement: replaced the detailed document mark with a simpler two-field form mark and regenerated all Chrome icon sizes.
 
 ## Risks and blockers
 
