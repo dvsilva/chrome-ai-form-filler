@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0 — 2026-12-02
+
+### Added
+
+- WebAI provider backed by Chrome's built-in Prompt API (`LanguageModel`).
+- Local WebAI model status in the settings page: ready, downloadable, downloading, or unavailable.
+- Structured JSON response constraint for WebAI generation.
+- WebAI default configuration with no API key or endpoint.
+- Chrome 138 minimum version guard for the built-in AI provider.
+
+### Changed
+
+- WebAI generation runs from the popup page because Chrome does not expose the Prompt API to service workers.
+- OpenRouter and OpenAI remain available as external provider alternatives.
+
 ## 0.2.4 — 2026-11-20
 
 ### Changed

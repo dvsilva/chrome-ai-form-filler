@@ -6,7 +6,7 @@
 2. The user writes or accepts an instruction and selects **Inspecionar página**.
 3. The extension reads visible `input`, `textarea`, and `select` controls from the active tab.
 4. Passwords, hidden/file controls, disabled/readonly targets, and names containing sensitive markers are excluded.
-5. The user selects **Gerar valores**. With an API key, the service worker sends only field descriptors and the instruction to the configured OpenAI-compatible endpoint. Without one, local Faker generation is used.
+5. The user selects **Gerar valores**. With WebAI selected, the popup calls Chrome's local Prompt API. With an external API key, the service worker sends only field descriptors and the instruction to the configured OpenAI-compatible endpoint. Without a key, local Faker generation is used.
 6. The popup shows a per-field editable preview with confidence and visible provenance (`AI`, `Faker local`, or `Editado por você`).
 7. Progressive step tabs unlock the review and final confirmation stages; the user edits values and selects **Aplicar valores selecionados**.
 8. The extension updates the current fields and dispatches framework-compatible events. It never submits the form.
@@ -33,6 +33,7 @@ The extension rejects unknown or duplicated IDs, non-string/non-boolean values, 
 
 Provider adapters currently include:
 
+- WebAI, using Chrome's built-in Prompt API and a constrained JSON response.
 - OpenRouter, defaulting to `openrouter/free` and supporting curated free model IDs plus custom model IDs.
 - OpenAI, defaulting to `gpt-4o-mini`.
 - Custom OpenAI-compatible endpoint for future providers that implement the same Chat Completions contract.
@@ -45,6 +46,8 @@ The options page is the provider interface. It owns provider selection, model se
 - `scripting`: runs the bounded inspection and fill functions in the active tab.
 - `storage`: stores provider settings locally.
 - `https://api.openai.com/*` and `https://openrouter.ai/*`: permit the built-in provider requests. Other endpoints require an explicit manifest permission change.
+
+- `minimum_chrome_version: 138`: required for the stable extension Prompt API integration.
 
 There is no `<all_urls>` permission, no content script running on every page, and no automatic submit capability.
 

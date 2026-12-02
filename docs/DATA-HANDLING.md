@@ -7,9 +7,12 @@ Chrome AI Form Filler is a local browser extension. Its external data boundary i
 - Provider ID, endpoint, model, API key, default instruction, and local-generation preference are stored in `chrome.storage.local`.
 - The editable proposal remains in the popup until the popup is closed.
 - Faker-generated values are created in the extension runtime.
+- WebAI prompts, field descriptors, generated output, and form application stay inside Chrome when the WebAI provider is selected.
 - The extension does not maintain a remote account, analytics pipeline, or application database.
 
 ## Data that may leave the browser
+
+WebAI is the local path: Chrome's built-in Prompt API runs the model on-device and does not send the form context to an external AI provider. Chrome may download model weights during setup; that is separate from sending the user's form data for inference.
 
 When a provider key is configured and local generation is not selected for a generator-backed field, the extension sends:
 
@@ -35,6 +38,7 @@ The recommended QA workflow uses synthetic data and local Faker generation. The 
 - `scripting`: bounded inspection and apply functions.
 - `storage`: local provider settings.
 - `https://api.openai.com/*` and `https://openrouter.ai/*`: built-in provider requests.
+- `minimum_chrome_version: 138`: required by the WebAI Prompt API path.
 
 There is no `<all_urls>` permission, persistent content script, automatic submit action, or background page scanner.
 

@@ -12,11 +12,14 @@ Open the popup and select **Configurar IA**.
 
 Choose one of the provider modes:
 
+- **WebAI · Chrome local** — recommended. Uses Chrome's built-in on-device model and needs no API key.
 - **OpenRouter** — recommended for trying free models. The default model is `openrouter/free`.
 - **OpenAI** — uses the official OpenAI Chat Completions endpoint.
 - **Outro endpoint compatível** — accepts a custom endpoint and model ID that follow the OpenAI Chat Completions response shape.
 
 Paste the API key into the settings form and save. The key is stored in `chrome.storage.local` for this extension profile.
+
+WebAI does not use the endpoint or API key fields. Its status reports whether the local Chrome model is ready, downloadable, downloading, or unavailable. The first request can download the model and may require compatible hardware, storage, and network conditions.
 
 If no key is provided, enable local generation and the extension will use Faker-based typed generators without sending a request to a provider.
 

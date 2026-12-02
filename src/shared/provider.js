@@ -1,8 +1,11 @@
-import { buildPrompt, parseJsonResponse, validatePlan } from "./prompt.js";
+import { buildPrompt, parseJsonResponse, validatePlan, PLAN_RESPONSE_SCHEMA } from "./prompt.js";
 import { resolvePlanValues } from "./generator.js";
 import { getProvider } from "./providers.js";
 
 export async function generatePlan({ settings, instruction, fields, preferLocal }) {
+  const provider = getProvider(settings.providerId);
+  if (provider.id === "webai") return generateWithWebAi({ instruction, fields, preferLocal });
+
   if (!settings.apiKey) {
     if (!preferLocal) throw new Error("Configure uma chave de API ou ative a geração local.");
     return resolvePlanValues(fields.filter((field) => !field.sensitive).map((field) => ({
@@ -17,7 +20,6 @@ export async function generatePlan({ settings, instruction, fields, preferLocal 
     })), { preferLocal: true });
   }
 
-  const provider = getProvider(settings.providerId);
   const endpoint = settings.endpoint || provider.endpoint;
   if (!endpoint) throw new Error("Configure o endpoint do provedor.");
   const headers = { "Content-Type": "application/json", Authorization: `Bearer ${settings.apiKey}` };
@@ -40,6 +42,24 @@ export async function generatePlan({ settings, instruction, fields, preferLocal 
   const payload = await response.json();
   const raw = payload.choices?.[0]?.message?.content;
   return resolvePlanValues(validatePlan(parseJsonResponse(raw), fields), { preferLocal });
+}
+
+async function generateWithWebAi({ instruction, fields, preferLocal }) {
+  const LanguageModel = globalThis.LanguageModel;
+  if (!LanguageModel) throw new Error("WebAI requer Chrome 138+ com o Prompt API disponível.");
+  const modelOptions = { expectedInputs: [{ type: "text" }], expectedOutputs: [{ type: "text" }] };
+  const availability = await LanguageModel.availability(modelOptions);
+  if (availability === "unavailable") throw new Error("O modelo WebAI não está disponível neste dispositivo ou perfil do Chrome.");
+  const session = await LanguageModel.create({
+    ...modelOptions,
+    initialPrompts: [{ role: "system", content: buildPrompt({ instruction, fields }) }]
+  });
+  try {
+    const raw = await session.prompt("Retorne agora somente o plano JSON solicitado.", { responseConstraint: PLAN_RESPONSE_SCHEMA });
+    return resolvePlanValues(validatePlan(parseJsonResponse(raw), fields), { preferLocal });
+  } finally {
+    session.destroy?.();
+  }
 }
 
 function generatorForField(field) {

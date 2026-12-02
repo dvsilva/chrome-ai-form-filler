@@ -2,10 +2,10 @@
   <img src="public/icons/icon-128.png" width="96" height="96" alt="Chrome AI Form Filler icon">
   <h1>Chrome AI Form Filler</h1>
   <p><strong>Turn any visible web form into a reviewed, coherent completion plan.</strong></p>
-  <p>Chrome Manifest V3 · OpenRouter · OpenAI · Faker.js · Privacy-first by default</p>
+  <p>Chrome Manifest V3 · WebAI local · OpenRouter · OpenAI · Faker.js</p>
   <p>
     <a href="https://github.com/dvsilva/chrome-ai-form-filler/releases/latest">Latest release</a>
-    · <a href="https://github.com/dvsilva/chrome-ai-form-filler/releases/download/v0.2.4/chrome-ai-form-filler-v0.2.4.zip">Download v0.2.4</a>
+    · <a href="https://github.com/dvsilva/chrome-ai-form-filler/releases/download/v0.2.4/chrome-ai-form-filler-v0.2.4.zip">Latest published release</a>
     · <a href="docs/USER-GUIDE.md">User guide</a>
   </p>
 </div>
@@ -28,6 +28,7 @@ The extension excludes passwords and other sensitive controls by default, shows 
 | --- | --- |
 | Safe inspection | Reads visible `input`, `textarea`, and `select` controls from the active tab. |
 | AI providers | Supports OpenRouter, OpenAI, and any OpenAI-compatible custom endpoint. |
+| WebAI local | Uses Chrome's built-in `LanguageModel` / Prompt API without an API key or cloud request. |
 | Free models | Uses OpenRouter's `openrouter/free` router by default. |
 | Local generation | Uses typed `@faker-js/faker` generators when no API key is configured or local mode is preferred. |
 | Reviewable output | Gives every field an editable preview before touching the page. |
@@ -47,6 +48,17 @@ The extension excludes passwords and other sensitive controls by default, shows 
 ## Configure a provider
 
 Open the extension settings from the gear button or **Configurar IA**.
+
+### WebAI local — recommended
+
+WebAI uses Chrome's built-in Prompt API and the on-device model. It is the default provider in `0.3.0`.
+
+1. Use Chrome 138 or newer.
+2. Select **WebAI · Chrome local**.
+3. Confirm the status shown in the settings page.
+4. On the first generation, Chrome may download the local model. Keep the popup open until generation finishes.
+
+No API key, endpoint, or external provider account is required. Hardware, storage, model-download, and browser availability requirements are controlled by Chrome. If WebAI is unavailable, choose OpenRouter or OpenAI in the same settings page.
 
 ### OpenRouter
 
@@ -120,7 +132,9 @@ Read the complete [data-handling guide](docs/DATA-HANDLING.md) before using an e
 
 ## Release
 
-Current release: **v0.2.4**
+Current local build: **v0.3.0**
+
+The previous public artifact remains available as **v0.2.4** until the WebAI build is intentionally published as a remote release.
 
 - [GitHub repository](https://github.com/dvsilva/chrome-ai-form-filler)
 - [Release page](https://github.com/dvsilva/chrome-ai-form-filler/releases/tag/v0.2.4)

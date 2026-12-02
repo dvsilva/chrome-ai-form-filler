@@ -21,6 +21,23 @@ function renderProvider(providerId, selectedModel = settings.model) {
   modelSelect.value = known ? selectedModel : "__custom__";
   $("custom-model").value = known ? "" : selectedModel;
   customModelRow.classList.toggle("hidden", known);
+  const local = provider.local === true;
+  $("endpoint-row").classList.toggle("hidden", local);
+  $("api-key-row").classList.toggle("hidden", local);
+  $("endpoint").required = !local;
+  $("provider-status").textContent = local ? "Execução local. O Chrome pode baixar o modelo na primeira utilização." : "A chave e os metadados selecionados serão enviados ao endpoint configurado.";
+  if (local) checkWebAiAvailability();
+}
+
+async function checkWebAiAvailability() {
+  if (!globalThis.LanguageModel) return $("provider-status").textContent = "WebAI indisponível neste perfil. Use Chrome 138+ com o Prompt API habilitado.";
+  try {
+    const availability = await globalThis.LanguageModel.availability({ expectedInputs: [{ type: "text" }], expectedOutputs: [{ type: "text" }] });
+    const labels = { available: "WebAI pronto para uso local.", downloadable: "WebAI disponível; o modelo será baixado no primeiro uso.", downloading: "WebAI está baixando o modelo local." };
+    $("provider-status").textContent = labels[availability] || `WebAI: ${availability}.`;
+  } catch (error) {
+    $("provider-status").textContent = `WebAI não pôde ser consultado: ${error.message}`;
+  }
 }
 
 renderProvider(settings.providerId, settings.model);

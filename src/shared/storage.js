@@ -1,12 +1,12 @@
 import { providerDefaults } from "./providers.js";
 
 const DEFAULTS = {
-  providerId: "openrouter",
-  endpoint: "https://openrouter.ai/api/v1/chat/completions",
-  model: "openrouter/free",
+  providerId: "webai",
+  endpoint: "",
+  model: "chrome-built-in",
   apiKey: "",
   defaultInstruction: "Preencha este formulário com dados sintéticos coerentes para um teste.",
-  preferLocal: true
+  preferLocal: false
 };
 
 export async function getSettings() {

@@ -1,5 +1,6 @@
 import { getSettings } from "./shared/storage.js";
 import { getProvider } from "./shared/providers.js";
+import { generatePlan } from "./shared/provider.js";
 
 const $ = (id) => document.getElementById(id);
 let fields = [];
@@ -51,7 +52,15 @@ async function generate() {
   const chosen = fields.filter((field) => selected.has(field.id));
   if (!chosen.length) return message("Selecione pelo menos um campo.", "error");
   $("generate").disabled = true; message("Gerando uma proposta revisável…");
-  const response = await send("generate", { instruction: $("instruction").value, fields: chosen, preferLocal: $("prefer-local").checked });
+  let response;
+  try {
+    const settings = await getSettings();
+    response = settings.providerId === "webai"
+      ? { ok: true, plan: await generatePlan({ settings, instruction: $("instruction").value, fields: chosen, preferLocal: $("prefer-local").checked }) }
+      : await send("generate", { instruction: $("instruction").value, fields: chosen, preferLocal: $("prefer-local").checked });
+  } catch (error) {
+    response = { ok: false, error: error.message };
+  }
   $("generate").disabled = false;
   if (!response?.ok) return message(response?.error || "A geração falhou.", "error");
   plan = response.plan;
@@ -74,6 +83,7 @@ function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, (cha
 function escapeAttr(value) { return escapeHtml(value); }
 
 $("instruction").value = (await getSettings()).defaultInstruction;
+getSettings().then((settings) => { $("prefer-local").checked = settings.preferLocal; });
 $("inspect").addEventListener("click", inspect);
 $("generate").addEventListener("click", generate);
 $("to-apply").addEventListener("click", () => { completedSteps.add(3); enableStep(4); $("apply").disabled = false; setStep(4); message("Confira a confirmação final antes de alterar a página.", "ok"); });
