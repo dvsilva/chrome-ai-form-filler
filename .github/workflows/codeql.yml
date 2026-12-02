@@ -16,6 +16,10 @@ permissions:
 jobs:
   analyze:
     name: Analyze JavaScript
+    # GitHub CodeQL upload requires Advanced Security, which is not available
+    # for this private repository plan. Keep the workflow ready for a future
+    # public repository or upgraded plan without failing every pull request.
+    if: ${{ github.event.repository.visibility == 'public' }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out
