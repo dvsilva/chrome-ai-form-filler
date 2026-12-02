@@ -10,7 +10,7 @@ Create an independent Chrome extension project that reads fields from the active
 
 ## Scope approved for initialization
 
-- New independent project at `F:\code\chrome-ai-form-filler`.
+- New independent project in this repository.
 - Local Git history and project-owned README/documentation.
 - Read-only inspection of the two supplied Chrome extension examples.
 - GitHub repository creation, remote configuration, push, and product implementation are now authorized by the accountable owner.
@@ -30,8 +30,7 @@ Create an independent Chrome extension project that reads fields from the active
 
 - [Project README](../../README.md)
 - [Initial understanding package](../../agents/PROJECT-INITIAL-UNDERSTANDING.md)
-- Reference: `F:\code\IA-Reuse\chrome-hgestion-autofill`
-- Reference: `F:\code\oceanica-workspace\oceanica-code-prj\chrome-extension\oceanica-auto-workflow`
+- Reference: supplied Chrome extension examples.
 
 ## Verification
 
@@ -60,6 +59,9 @@ Create an independent Chrome extension project that reads fields from the active
 - Icon refinement: replaced the detailed document mark with a simpler two-field form mark and regenerated all Chrome icon sizes.
 - Icon refinement follow-up: removed the sparkle entirely and reduced the mark to a single rounded form outline with two lines.
 - Icon refinement final: replaced the raster background with a transparent flat SVG source and regenerated PNG sizes with no glow.
+- WebAI implementation: added the Chrome local Prompt API provider, defaulted settings to WebAI, added availability messaging, constrained JSON output, Chrome 138 guard, and a provider contract test.
+- WebAI local build evidence: `npm test` passes 11 tests; `npm run check`, `npm run build`, `npm audit --omit=dev`, and source syntax checks pass; `.tmp/chrome-ai-form-filler-v0.3.1-local.zip` is available for local installation.
+- Repeatable-plan evidence: saved reviewed plans are kept in extension-local storage, reloaded only after current-page inspection and field matching; AI values are required to be non-empty unless the explicit local-generation option is enabled; `npm test` passes 11 tests.
 
 ## Risks and blockers
 

@@ -27,3 +27,33 @@ test("uses the OpenRouter adapter with free-model routing headers", async () => 
     globalThis.fetch = originalFetch;
   }
 });
+
+test("uses Chrome WebAI Prompt API locally without an API key", async () => {
+  const originalLanguageModel = globalThis.LanguageModel;
+  let destroyed = false;
+  const statuses = [];
+  globalThis.LanguageModel = {
+    availability: async () => "available",
+    create: async (options) => {
+      assert.equal(options.initialPrompts[0].role, "system");
+      options.monitor({ addEventListener: (name, callback) => callback({ loaded: 0.42, name }) });
+      return {
+        prompt: async (_input, promptOptions) => {
+          assert.equal(promptOptions.responseConstraint.type, "object");
+          return '{"fields":[{"id":"field-0","value":"Local WebAI","confidence":0.95,"reason":"modelo integrado"}]}';
+        },
+        destroy: () => { destroyed = true; }
+      };
+    }
+  };
+  try {
+    const [item] = await generatePlan({ settings: { providerId: "webai", model: "chrome-built-in" }, instruction: "cadastro", preferLocal: false, onStatus: (status) => statuses.push(status), fields: [{ id: "field-0", label: "Nome", kind: "input", type: "text", sensitive: false }] });
+    assert.equal(item.value, "Local WebAI");
+    assert.equal(item.source, "ai");
+    assert.ok(statuses.some((status) => status.includes("42%")));
+    assert.ok(statuses.some((status) => status.includes("Modelo local pronto")));
+    assert.equal(destroyed, true);
+  } finally {
+    globalThis.LanguageModel = originalLanguageModel;
+  }
+});

@@ -12,11 +12,18 @@ Open the popup and select **Configurar IA**.
 
 Choose one of the provider modes:
 
+- **WebAI · Chrome local** — recommended. Uses Chrome's built-in on-device model and needs no API key.
 - **OpenRouter** — recommended for trying free models. The default model is `openrouter/free`.
 - **OpenAI** — uses the official OpenAI Chat Completions endpoint.
 - **Outro endpoint compatível** — accepts a custom endpoint and model ID that follow the OpenAI Chat Completions response shape.
 
 Paste the API key into the settings form and save. The key is stored in `chrome.storage.local` for this extension profile.
+
+WebAI does not use the endpoint or API key fields. Its status reports whether the local Chrome model is ready, downloadable, downloading, or unavailable. The first request can download the model and may require compatible hardware, storage, and network conditions.
+
+For a step-by-step recovery tutorial, including the default model path error, see [Chrome WebAI setup and troubleshooting](WEB-AI-CHROME-TROUBLESHOOTING.md).
+
+External provider permissions are requested only for the supported OpenAI and OpenRouter origins. A custom endpoint requires a reviewed Manifest change before it can be used in a production build.
 
 If no key is provided, enable local generation and the extension will use Faker-based typed generators without sending a request to a provider.
 
@@ -30,7 +37,12 @@ If no key is provided, enable local generation and the extension will use Faker-
 6. Select **Gerar valores**.
 7. Review the value, confidence, generator, and provenance badge for every field.
 8. Edit any value that needs adjustment. Its badge changes to **Editado por você**.
-9. Continue to the final confirmation and select **Aplicar valores selecionados**.
+9. Save the reviewed plan if you want to repeat the same values later.
+10. Continue to the final confirmation and select **Aplicar valores selecionados**.
+
+### Repeat a saved plan
+
+Saved plans are stored locally in the extension profile. On a later run, inspect the current page first, choose a plan under **Repetir processo**, and click **Carregar**. The extension matches the saved field descriptors against the current page; if a field changed, it refuses to load the plan instead of applying values to the wrong control.
 
 The extension dispatches input/change/blur events so common frontend frameworks can observe the changes. It never clicks submit and never navigates the page as part of the apply action.
 

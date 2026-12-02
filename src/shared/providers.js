@@ -1,4 +1,13 @@
 export const PROVIDERS = {
+  webai: {
+    id: "webai",
+    label: "WebAI · Chrome local",
+    description: "Use o Prompt API nativo do Chrome para gerar localmente, sem chave e sem enviar dados para a nuvem.",
+    endpoint: "",
+    models: [{ id: "chrome-built-in", label: "Modelo integrado do Chrome", local: true }],
+    docsUrl: "https://developer.chrome.com/docs/ai/prompt-api",
+    local: true
+  },
   openrouter: {
     id: "openrouter",
     label: "OpenRouter",

@@ -1,12 +1,13 @@
 {
   "name": "chrome-ai-form-filler",
-  "version": "0.2.4",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "security-check": "node scripts/security-check.mjs"
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0"
