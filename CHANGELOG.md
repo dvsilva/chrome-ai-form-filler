@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.1 — 2026-12-02
+
+### Fixed
+
+- Saved plans now preserve field metadata and can reload plans created by the previous version on the same page.
+- Extension version is displayed in the popup header.
+- External provider host access is now optional and requested only for the supported HTTPS endpoint.
+- Added release CI, CodeQL, Dependabot, secret scanning, security policy, privacy notice, threat model, contribution guide, and public-release checklist.
+- Added a visual documentation set and a detailed Chrome WebAI setup and recovery tutorial.
+
+## 0.3.0 — 2026-12-02
+
+### Added
+
+- WebAI provider backed by Chrome's built-in Prompt API (`LanguageModel`).
+- Local WebAI model status in the settings page: ready, downloadable, downloading, or unavailable.
+- Structured JSON response constraint for WebAI generation.
+- WebAI default configuration with no API key or endpoint.
+- Chrome 138 minimum version guard for the built-in AI provider.
+- Download progress and model initialization errors are now visible during WebAI generation.
+- Reviewed plans can be saved locally, reloaded after a fresh inspection, and applied without regenerating.
+- AI responses must now contain non-empty values; free-text fields get an explicit mock-value instruction when context is insufficient.
+
+### Changed
+
+- WebAI generation runs from the popup page because Chrome does not expose the Prompt API to service workers.
+- OpenRouter and OpenAI remain available as external provider alternatives.
+- Apply confirmation now explains that preview values have not changed the page yet and reports when zero fields were applied.
+
 ## 0.2.4 — 2026-11-20
 
 ### Changed

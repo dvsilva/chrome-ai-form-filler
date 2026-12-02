@@ -1,18 +1,18 @@
 # Initial Understanding Package
 
-> Historical discovery record. The project is now implemented and published as `v0.2.4`; use the [user guide](../USER-GUIDE.md), [data-handling guide](../DATA-HANDLING.md), and [release record](../release.md) for current behavior and evidence.
+> Historical discovery record. The project is now implemented as the local `v0.3.1` build; use the [user guide](../USER-GUIDE.md), [data-handling guide](../DATA-HANDLING.md), and [release record](../release.md) for current behavior and evidence.
 
 ## Current status
 
-- Independent MV3 extension implemented at `the project directory`.
+- Independent MV3 extension implemented in this repository.
 - Providers: OpenRouter, OpenAI, and custom OpenAI-compatible endpoint.
 - Local synthetic generation: `@faker-js/faker` with visible provenance labels.
-- Current release: `v0.2.4`, published to `https://github.com/dvsilva/chrome-ai-form-filler`.
+- Current local build: `v0.3.1`; the public GitHub release remains a separate publication gate.
 - Current gate: `DONE`; the latest release includes the transparent minimal icon and the four-step tab flow.
 
 ## Identity and scope
 
-- Project name and absolute path: Chrome AI Form Filler — `the project directory`
+- Project name: Chrome AI Form Filler.
 - Requested outcome: Create an independent Chrome extension that reads form fields, asks a configured AI provider for coherent values, and fills the form based on the page context.
 - Accountable role and next gate: Orchestrator; Discovery must produce an approved product/architecture decision before Specification.
 - Scope and non-goals: Initial scope is field inspection, prompt construction, provider configuration, response validation, preview, and user-confirmed filling. Automatic form submission, password harvesting, hidden-field collection, provider credentials in source control, and production publication are out of scope.
@@ -77,10 +77,10 @@
 ## Baseline evidence and handoff
 
 - Commands run and results:
-  - `Test-Path the project directory`: target was missing before initialization.
+  - The project directory was created before implementation.
   - `rg --files` over the two example directories: confirmed Manifest V3 examples with popup/options/content or service-worker structure.
-  - `git -C the software-factory repository status --short --branch`: factory repository has pre-existing dirty changes; it was not modified.
-  - `git -C the reference repository status --short --branch`, `log`, and `remote -v`: source monorepo is clean on `main` with remote `dvsilva/IA-Reuse`.
+  - The factory repository was consulted without modifying its source.
+  - Supplied reference extensions were inspected without modifying their source repositories.
   - Project-specific executable baseline: no build/test command exists yet; Node and npm are available, but no manifest or package configuration has been selected.
 - Evidence locations and redaction status: This file and `README.md`; no credentials, cookies, private keys, or personal data included.
 - First recommended ticket: Define the safe AI form-filling MVP contract, including the typed generation vocabulary, provider/credential boundary, sanitized field schema, strict response schema, permission justification, confirmation flow, and fixture scenarios.

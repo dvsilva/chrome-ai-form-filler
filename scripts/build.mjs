@@ -11,9 +11,11 @@ await cp(resolve(root, "src/popup.css"), resolve(out, "popup.css"));
 await cp(resolve(root, "src/options.html"), resolve(out, "options.html"));
 await cp(resolve(root, "src/options.css"), resolve(out, "options.css"));
 await cp(resolve(root, "public/icons"), resolve(out, "icons"), { recursive: true });
-await Promise.all([
+for (const [entry, outfile] of [
   ["src/service-worker.js", "service-worker.js"],
   ["src/popup.js", "popup.js"],
   ["src/options.js", "options.js"]
-].map(([entry, outfile]) => build({ entryPoints: [resolve(root, entry)], outfile: resolve(out, outfile), bundle: true, format: "esm", platform: "browser", target: "chrome120", sourcemap: false })));
+]) {
+  await build({ entryPoints: [resolve(root, entry)], outfile: resolve(out, outfile), bundle: true, format: "esm", platform: "browser", target: "chrome120", sourcemap: false });
+}
 console.log(`Built ${out}`);

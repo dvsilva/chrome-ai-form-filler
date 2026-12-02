@@ -29,9 +29,12 @@ export function generateValue(generator) {
 }
 
 export function resolvePlanValues(plan, { preferLocal = true } = {}) {
-  return plan.map((item) => ({
-    ...item,
-    value: preferLocal && item.generator ? generateValue(item.generator) : item.value,
-    source: preferLocal && item.generator ? "faker" : item.source || "ai"
-  }));
+  return plan.map((item) => {
+    const useLocal = Boolean(item.generator) && preferLocal;
+    return {
+      ...item,
+      value: useLocal ? generateValue(item.generator) ?? item.value : item.value,
+      source: useLocal ? "faker" : item.source || "ai"
+    };
+  });
 }
