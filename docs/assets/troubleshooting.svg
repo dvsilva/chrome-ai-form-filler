@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">WebAI troubleshooting decision path</title>
+  <desc id="desc">A decision tree for checking Chrome version, model availability, download status, and fallback providers.</desc>
+  <rect width="1200" height="500" fill="#111412"/>
+  <g font-family="Arial, sans-serif">
+    <text x="70" y="68" fill="#f0f4ee" font-size="32" font-weight="700">When WebAI is not ready</text>
+    <text x="70" y="102" fill="#9ba59b" font-size="17">Every state has a visible next action and a safe fallback.</text>
+    <g transform="translate(70 155)">
+      <rect width="220" height="100" rx="12" fill="#191d1a" stroke="#c7f36b"/>
+      <text x="22" y="42" fill="#f0f4ee" font-size="18" font-weight="700">Check Chrome 138+</text>
+      <text x="22" y="70" fill="#9ba59b" font-size="14">chrome://settings/help</text>
+      <path d="M220 50h80" stroke="#657067" stroke-width="2"/><path d="m288 40 12 10-12 10" fill="none" stroke="#657067" stroke-width="2"/>
+      <rect x="300" width="240" height="100" rx="12" fill="#191d1a" stroke="#c7f36b"/>
+      <text x="322" y="42" fill="#f0f4ee" font-size="18" font-weight="700">Check availability</text>
+      <text x="322" y="70" fill="#9ba59b" font-size="14">Options status + internals</text>
+      <path d="M540 50h80" stroke="#657067" stroke-width="2"/><path d="m608 40 12 10-12 10" fill="none" stroke="#657067" stroke-width="2"/>
+      <rect x="620" width="220" height="100" rx="12" fill="#191d1a" stroke="#c7f36b"/>
+      <text x="642" y="42" fill="#f0f4ee" font-size="18" font-weight="700">Download</text>
+      <text x="642" y="70" fill="#9ba59b" font-size="14">Keep popup open</text>
+      <path d="M840 50h80" stroke="#657067" stroke-width="2"/><path d="m908 40 12 10-12 10" fill="none" stroke="#657067" stroke-width="2"/>
+      <rect x="920" width="200" height="100" rx="12" fill="#263225" stroke="#c7f36b"/>
+      <text x="942" y="42" fill="#c7f36b" font-size="18" font-weight="700">Generate</text>
+      <text x="942" y="70" fill="#f0f4ee" font-size="14">Review, then apply</text>
+      <path d="M730 100v80" stroke="#657067" stroke-width="2"/><path d="m720 168 10 12 10-12" fill="none" stroke="#657067" stroke-width="2"/>
+      <rect x="560" y="180" width="340" height="100" rx="12" fill="#3b2925" stroke="#ff9b8f"/>
+      <text x="590" y="222" fill="#ff9b8f" font-size="18" font-weight="700">Default model path error</text>
+      <text x="590" y="250" fill="#f0f4ee" font-size="14">Restart Chrome, check storage, use fallback</text>
+    </g>
+  </g>
+</svg>

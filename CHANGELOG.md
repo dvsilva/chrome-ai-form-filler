@@ -6,6 +6,9 @@
 
 - Saved plans now preserve field metadata and can reload plans created by the previous version on the same page.
 - Extension version is displayed in the popup header.
+- External provider host access is now optional and requested only for the supported HTTPS endpoint.
+- Added release CI, CodeQL, Dependabot, secret scanning, security policy, privacy notice, threat model, contribution guide, and public-release checklist.
+- Added a visual documentation set and a detailed Chrome WebAI setup and recovery tutorial.
 
 ## 0.3.0 — 2026-12-02
 

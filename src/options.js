@@ -43,9 +43,26 @@ async function checkWebAiAvailability() {
 renderProvider(settings.providerId, settings.model);
 providerSelect.addEventListener("change", () => { const defaults = providerDefaults(providerSelect.value); $("endpoint").value = defaults.endpoint; renderProvider(providerSelect.value, defaults.model); });
 modelSelect.addEventListener("change", () => customModelRow.classList.toggle("hidden", modelSelect.value !== "__custom__"));
+async function requestEndpointPermission(endpoint, providerId) {
+  const provider = getProvider(providerId);
+  if (provider.local) return;
+  let url;
+  try { url = new URL(endpoint); } catch { throw new Error("Informe um endpoint HTTPS válido."); }
+  if (url.protocol !== "https:") throw new Error("Por segurança, endpoints externos precisam usar HTTPS.");
+  if (!provider.endpoint || new URL(provider.endpoint).origin !== url.origin) throw new Error("Endpoints personalizados exigem uma revisão do Manifest antes de serem usados.");
+  if (!chrome.permissions?.request) return;
+  const granted = await chrome.permissions.request({ origins: [url.origin + "/*"] });
+  if (!granted) throw new Error("A permissão de rede foi recusada. O provedor externo não foi salvo.");
+}
 $("settings-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const model = modelSelect.value === "__custom__" ? $("custom-model").value.trim() : modelSelect.value;
-  await saveSettings({ providerId: providerSelect.value, endpoint: $("endpoint").value.trim(), model, apiKey: $("api-key").value.trim(), defaultInstruction: $("default-instruction").value.trim(), preferLocal: $("prefer-local").checked });
-  $("status").textContent = "Salvo localmente.";
+  $("status").textContent = "Validando configuração…";
+  try {
+    await requestEndpointPermission($("endpoint").value.trim(), providerSelect.value);
+    await saveSettings({ providerId: providerSelect.value, endpoint: $("endpoint").value.trim(), model, apiKey: $("api-key").value.trim(), defaultInstruction: $("default-instruction").value.trim(), preferLocal: $("prefer-local").checked });
+    $("status").textContent = "Salvo localmente.";
+  } catch (error) {
+    $("status").textContent = error.message;
+  }
 });

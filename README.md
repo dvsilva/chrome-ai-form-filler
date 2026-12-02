@@ -10,6 +10,8 @@
   </p>
 </div>
 
+![Chrome AI Form Filler workflow](docs/assets/webai-flow.svg)
+
 > A safety-first Chrome extension for QA, test data, and repetitive form completion. Inspect fields, generate a proposal, review every value, and apply only when you are ready.
 
 ## Why this exists
@@ -67,6 +69,8 @@ WebAI uses Chrome's built-in Prompt API and the on-device model. It is the defau
 
 No API key, endpoint, or external provider account is required. Hardware, storage, model-download, and browser availability requirements are controlled by Chrome. If WebAI is unavailable, choose OpenRouter or OpenAI in the same settings page.
 
+If WebAI shows no progress or reports an error, follow the [Chrome WebAI troubleshooting guide](docs/WEB-AI-CHROME-TROUBLESHOOTING.md). It covers Chrome version checks, model download states, the default model path error, stale unpacked builds, and safe fallbacks.
+
 ### OpenRouter
 
 1. Select **OpenRouter**.
@@ -100,6 +104,7 @@ Requirements: Node.js 20+ and npm.
 npm install
 npm test
 npm run check
+npm run security-check
 npm run build
 ```
 
@@ -132,8 +137,18 @@ Read the complete [data-handling guide](docs/DATA-HANDLING.md) before using an e
 
 ## Documentation map
 
+![Provider-neutral architecture](docs/assets/architecture.svg)
+
 - [User guide](docs/USER-GUIDE.md) — installation, configuration, and daily workflow.
+- [Chrome WebAI troubleshooting](docs/WEB-AI-CHROME-TROUBLESHOOTING.md) — model setup, download status, and recovery tutorial.
 - [Data handling](docs/DATA-HANDLING.md) — what stays local, what may leave the browser, and operational guardrails.
+- [Privacy notice](PRIVACY.md) — data lifecycle and provider boundaries.
+- [Security policy](SECURITY.md) — private vulnerability reporting and release checks.
+- [Threat model](docs/THREAT-MODEL.md) — assets, trust boundaries, threats, and residual risks.
+- [Contributing](CONTRIBUTING.md) — development, testing, review, and evidence expectations.
+- [Release readiness](docs/RELEASE-READINESS.md) — public repository and release gate.
+- [Launch checklist](docs/LAUNCH-CHECKLIST.md) — repository, release, and announcement steps.
+- [Announcement draft](docs/ANNOUNCEMENT.md) — shareable project introduction.
 - [MVP specification](docs/MVP-SPECIFICATION.md) — behavior and acceptance criteria.
 - [Provider architecture](docs/PROVIDER-ARCHITECTURE.md) — adapter contract and extension points.
 - [Release record](docs/release.md) — verification evidence for the published artifact.
@@ -151,4 +166,4 @@ The previous public artifact remains available as **v0.2.4** until the WebAI bui
 
 ## License
 
-This repository is currently private and does not declare a public open-source license.
+This project is released under the [MIT License](LICENSE).

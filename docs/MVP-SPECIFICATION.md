@@ -51,6 +51,8 @@ The options page is the provider interface. It owns provider selection, model se
 
 There is no `<all_urls>` permission, no content script running on every page, and no automatic submit capability.
 
+External provider hosts are optional HTTPS permissions requested only when an endpoint is saved. The extension does not request provider network access for WebAI or Faker.
+
 ## Acceptance criteria
 
 - A basic fixture detects name, email, phone, date, and textarea fields while excluding the password field.

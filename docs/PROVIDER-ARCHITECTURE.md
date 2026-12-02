@@ -21,6 +21,8 @@ The options page writes `providerId`, `endpoint`, `model`, and `apiKey` to `chro
 
 Provider implementations must preserve the response contract: return JSON with a `fields` array, use only inspected field IDs, and never cause an automatic form submission.
 
+External providers are called by the service worker only after the options page requests an optional HTTPS host permission for the supported saved endpoint. WebAI and Faker do not need external host access. Custom endpoints require a reviewed Manifest change before packaging.
+
 ## WebAI runtime contract
 
 The WebAI adapter calls `LanguageModel.availability()` with text input/output expectations, creates a session with the prompt system instruction, and calls `session.prompt()` with a JSON Schema `responseConstraint`. It destroys the session in a `finally` block. `unavailable` becomes a user-facing error; `downloadable` and `downloading` are allowed to proceed so Chrome can manage the local model lifecycle.

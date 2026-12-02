@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "security-check": "node scripts/security-check.mjs"
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0"

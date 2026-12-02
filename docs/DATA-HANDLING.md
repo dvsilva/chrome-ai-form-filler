@@ -15,6 +15,8 @@ Chrome AI Form Filler is a local browser extension. Its external data boundary i
 
 WebAI is the local path: Chrome's built-in Prompt API runs the model on-device and does not send the form context to an external AI provider. Chrome may download model weights during setup; that is separate from sending the user's form data for inference.
 
+If the model cannot be initialized, follow [Chrome WebAI setup and troubleshooting](WEB-AI-CHROME-TROUBLESHOOTING.md) before changing browser profile data or collecting diagnostics.
+
 When a provider key is configured and local generation is not selected for a generator-backed field, the extension sends:
 
 - The user's instruction.

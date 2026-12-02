@@ -21,6 +21,10 @@ Paste the API key into the settings form and save. The key is stored in `chrome.
 
 WebAI does not use the endpoint or API key fields. Its status reports whether the local Chrome model is ready, downloadable, downloading, or unavailable. The first request can download the model and may require compatible hardware, storage, and network conditions.
 
+For a step-by-step recovery tutorial, including the default model path error, see [Chrome WebAI setup and troubleshooting](WEB-AI-CHROME-TROUBLESHOOTING.md).
+
+External provider permissions are requested only for the supported OpenAI and OpenRouter origins. A custom endpoint requires a reviewed Manifest change before it can be used in a production build.
+
 If no key is provided, enable local generation and the extension will use Faker-based typed generators without sending a request to a provider.
 
 ## Filling a form

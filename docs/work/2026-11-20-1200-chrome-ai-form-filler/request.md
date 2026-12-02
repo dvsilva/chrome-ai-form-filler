@@ -10,7 +10,7 @@ Create an independent Chrome extension project that reads fields from the active
 
 ## Scope approved for initialization
 
-- New independent project at `F:\code\chrome-ai-form-filler`.
+- New independent project in this repository.
 - Local Git history and project-owned README/documentation.
 - Read-only inspection of the two supplied Chrome extension examples.
 - GitHub repository creation, remote configuration, push, and product implementation are now authorized by the accountable owner.
@@ -30,8 +30,7 @@ Create an independent Chrome extension project that reads fields from the active
 
 - [Project README](../../README.md)
 - [Initial understanding package](../../agents/PROJECT-INITIAL-UNDERSTANDING.md)
-- Reference: `F:\code\IA-Reuse\chrome-hgestion-autofill`
-- Reference: `F:\code\oceanica-workspace\oceanica-code-prj\chrome-extension\oceanica-auto-workflow`
+- Reference: supplied Chrome extension examples.
 
 ## Verification
 
