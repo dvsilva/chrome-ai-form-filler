@@ -33,7 +33,12 @@ If no key is provided, enable local generation and the extension will use Faker-
 6. Select **Gerar valores**.
 7. Review the value, confidence, generator, and provenance badge for every field.
 8. Edit any value that needs adjustment. Its badge changes to **Editado por você**.
-9. Continue to the final confirmation and select **Aplicar valores selecionados**.
+9. Save the reviewed plan if you want to repeat the same values later.
+10. Continue to the final confirmation and select **Aplicar valores selecionados**.
+
+### Repeat a saved plan
+
+Saved plans are stored locally in the extension profile. On a later run, inspect the current page first, choose a plan under **Repetir processo**, and click **Carregar**. The extension matches the saved field descriptors against the current page; if a field changed, it refuses to load the plan instead of applying values to the wrong control.
 
 The extension dispatches input/change/blur events so common frontend frameworks can observe the changes. It never clicks submit and never navigates the page as part of the apply action.
 

@@ -57,6 +57,7 @@ There is no `<all_urls>` permission, no content script running on every page, an
 - The local path creates values using typed Faker generators without an API key.
 - A malformed or unknown-field provider response is rejected without touching the page.
 - The preview permits editing and review before apply.
+- Reviewed plans can be saved locally and reloaded after a fresh page inspection; field identity must match before apply.
 - Apply fills selected controls and reports the count; submitting the form is impossible through the MVP UI.
 - The manifest parses as MV3 and passes the least-privilege check.
 - Unit tests cover generator resolution, prompt construction, fenced JSON parsing, and response validation.

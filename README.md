@@ -32,6 +32,7 @@ The extension excludes passwords and other sensitive controls by default, shows 
 | Free models | Uses OpenRouter's `openrouter/free` router by default. |
 | Local generation | Uses typed `@faker-js/faker` generators when no API key is configured or local mode is preferred. |
 | Reviewable output | Gives every field an editable preview before touching the page. |
+| Repeatable plans | Saves reviewed plans locally so the same values can be loaded and applied again without regenerating. |
 | Provenance | Labels values as `AI`, `Faker local`, or `Edited by you`. |
 | Browser-safe apply | Dispatches input/change events and never submits the form. |
 | Least privilege | Uses `activeTab`, `scripting`, and narrow provider host permissions instead of `<all_urls>`. |
@@ -84,8 +85,10 @@ Select **OpenAI** for the official endpoint, or **Outro endpoint compatível** f
 
 1. **Inspect** — read the visible safe controls on the active tab.
 2. **Generate** — choose local Faker generation or let the configured provider prepare a plan.
-3. **Review** — edit values and verify the provenance badge beside each field.
+3. **Review** — edit values, save the plan if it will be reused, and verify the provenance badge beside each field.
 4. **Apply** — confirm once more; the page changes, but its form is not submitted.
+
+Saved plans appear in **Repetir processo**. Inspect the current page first, then load a saved plan. The extension validates field identity before allowing it to be applied.
 
 The step tabs unlock progressively. Completed steps remain available so you can move back without losing the current proposal.
 

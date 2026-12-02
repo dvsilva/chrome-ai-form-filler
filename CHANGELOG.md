@@ -10,6 +10,8 @@
 - WebAI default configuration with no API key or endpoint.
 - Chrome 138 minimum version guard for the built-in AI provider.
 - Download progress and model initialization errors are now visible during WebAI generation.
+- Reviewed plans can be saved locally, reloaded after a fresh inspection, and applied without regenerating.
+- Empty AI values with a valid generator now receive a local Faker fallback.
 
 ### Changed
 

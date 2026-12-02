@@ -5,6 +5,7 @@ Chrome AI Form Filler is a local browser extension. Its external data boundary i
 ## Data that stays local
 
 - Provider ID, endpoint, model, API key, default instruction, and local-generation preference are stored in `chrome.storage.local`.
+- Saved plans, including reviewed synthetic values and non-sensitive field descriptors, are stored in `chrome.storage.local` and never sent to an AI provider.
 - The editable proposal remains in the popup until the popup is closed.
 - Faker-generated values are created in the extension runtime.
 - WebAI prompts, field descriptors, generated output, and form application stay inside Chrome when the WebAI provider is selected.
