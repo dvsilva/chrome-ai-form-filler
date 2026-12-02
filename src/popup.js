@@ -36,6 +36,8 @@ function sourceLabel(source) {
 
 function sourceClass(source) { return `source-${source || "unknown"}`; }
 
+$("version").textContent = "v" + chrome.runtime.getManifest().version;
+
 function renderSavedPlans() {
   const select = $("saved-plan-select");
   const selected = select.value;
