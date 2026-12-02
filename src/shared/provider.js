@@ -41,7 +41,7 @@ export async function generatePlan({ settings, instruction, fields, preferLocal,
   if (!response.ok) throw new Error(`Provider respondeu HTTP ${response.status}.`);
   const payload = await response.json();
   const raw = payload.choices?.[0]?.message?.content;
-  return resolvePlanValues(validatePlan(parseJsonResponse(raw), fields), { preferLocal });
+  return resolvePlanValues(validatePlan(parseJsonResponse(raw), fields, { allowEmpty: preferLocal }), { preferLocal });
 }
 
 async function generateWithWebAi({ instruction, fields, preferLocal, onStatus = () => {} }) {
@@ -63,7 +63,7 @@ async function generateWithWebAi({ instruction, fields, preferLocal, onStatus = 
   try {
     onStatus("Modelo local pronto. Gerando a proposta…");
     const raw = await session.prompt("Retorne agora somente o plano JSON solicitado.", { responseConstraint: PLAN_RESPONSE_SCHEMA });
-    return resolvePlanValues(validatePlan(parseJsonResponse(raw), fields), { preferLocal });
+    return resolvePlanValues(validatePlan(parseJsonResponse(raw), fields, { allowEmpty: preferLocal }), { preferLocal });
   } finally {
     session.destroy?.();
   }

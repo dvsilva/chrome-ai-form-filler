@@ -30,8 +30,7 @@ export function generateValue(generator) {
 
 export function resolvePlanValues(plan, { preferLocal = true } = {}) {
   return plan.map((item) => {
-    const hasValue = item.value !== null && item.value !== undefined && String(item.value).trim() !== "";
-    const useLocal = Boolean(item.generator) && (preferLocal || !hasValue);
+    const useLocal = Boolean(item.generator) && preferLocal;
     return {
       ...item,
       value: useLocal ? generateValue(item.generator) ?? item.value : item.value,
