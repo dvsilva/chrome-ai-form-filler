@@ -58,6 +58,8 @@ export function validatePlan(plan, fields, { allowEmpty = false } = {}) {
     return {
       id: item.id,
       label: field.label,
+      name: field.name || "",
+      type: field.type || "",
       kind: field.kind,
       value: item.value ?? "",
       generator: item.generator || "",

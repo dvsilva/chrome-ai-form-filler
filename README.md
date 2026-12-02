@@ -48,7 +48,7 @@ The extension excludes passwords and other sensitive controls by default, shows 
 
 ## Install the local WebAI build
 
-The current WebAI build is published locally at `.tmp/chrome-ai-form-filler-v0.3.0-local.zip`. Extract it, then use **Load unpacked** with the extracted `dist` contents. Alternatively, load `F:\\code\\chrome-ai-form-filler\\dist` directly while developing.
+The current WebAI build is published locally at `.tmp/chrome-ai-form-filler-v0.3.1-local.zip`. Extract it, then use **Load unpacked** with the extracted `dist` contents. Alternatively, load `F:\\code\\chrome-ai-form-filler\\dist` directly while developing.
 
 Chrome 138 or newer is required for the built-in WebAI provider. The public GitHub release remains `v0.2.4` until the WebAI build is intentionally promoted to a remote release.
 
@@ -58,7 +58,7 @@ Open the extension settings from the gear button or **Configurar IA**.
 
 ### WebAI local — recommended
 
-WebAI uses Chrome's built-in Prompt API and the on-device model. It is the default provider in `0.3.0`.
+WebAI uses Chrome's built-in Prompt API and the on-device model. It is the default provider in `0.3.1`.
 
 1. Use Chrome 138 or newer.
 2. Select **WebAI · Chrome local**.
@@ -141,7 +141,7 @@ Read the complete [data-handling guide](docs/DATA-HANDLING.md) before using an e
 
 ## Release
 
-Current local build: **v0.3.0**
+Current local build: **v0.3.1**
 
 The previous public artifact remains available as **v0.2.4** until the WebAI build is intentionally published as a remote release.
 

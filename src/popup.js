@@ -48,7 +48,10 @@ function renderSavedPlans() {
 }
 
 function sameField(left, right) {
-  return left.label === right.label && left.name === right.name && left.type === right.type && left.kind === right.kind;
+  return left.label === right.label &&
+    (!right.name || left.name === right.name) &&
+    (!right.type || left.type === right.type) &&
+    (!right.kind || left.kind === right.kind);
 }
 
 function reconcileSavedPlan(saved) {

@@ -22,6 +22,7 @@ test("stores, reloads, and deletes a reviewed plan locally", async () => {
     });
     assert.equal((await getSavedPlans()).length, 1);
     assert.equal((await getSavedPlans())[0].name, "Cadastro QA");
+    assert.equal((await getSavedPlans())[0].plan[0].type, "text");
     await deleteSavedPlan(saved.id);
     assert.equal((await getSavedPlans()).length, 0);
   } finally {

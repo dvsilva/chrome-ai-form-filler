@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-02
+
+### Fixed
+
+- Saved plans now preserve field metadata and can reload plans created by the previous version on the same page.
+- Extension version is displayed in the popup header.
+
 ## 0.3.0 — 2026-12-02
 
 ### Added

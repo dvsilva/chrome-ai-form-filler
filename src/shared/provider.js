@@ -11,6 +11,8 @@ export async function generatePlan({ settings, instruction, fields, preferLocal,
     return resolvePlanValues(fields.filter((field) => !field.sensitive).map((field) => ({
       id: field.id,
       label: field.label,
+      name: field.name || "",
+      type: field.type || "",
       kind: field.kind,
       value: "",
       generator: generatorForField(field),

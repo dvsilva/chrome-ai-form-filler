@@ -61,7 +61,7 @@ Create an independent Chrome extension project that reads fields from the active
 - Icon refinement follow-up: removed the sparkle entirely and reduced the mark to a single rounded form outline with two lines.
 - Icon refinement final: replaced the raster background with a transparent flat SVG source and regenerated PNG sizes with no glow.
 - WebAI implementation: added the Chrome local Prompt API provider, defaulted settings to WebAI, added availability messaging, constrained JSON output, Chrome 138 guard, and a provider contract test.
-- WebAI local build evidence: `npm test` passes 10 tests; `npm run check`, `npm run build`, `npm audit --omit=dev`, and source syntax checks pass; `.tmp/chrome-ai-form-filler-v0.3.0-local.zip` is available for local installation.
+- WebAI local build evidence: `npm test` passes 11 tests; `npm run check`, `npm run build`, `npm audit --omit=dev`, and source syntax checks pass; `.tmp/chrome-ai-form-filler-v0.3.1-local.zip` is available for local installation.
 - Repeatable-plan evidence: saved reviewed plans are kept in extension-local storage, reloaded only after current-page inspection and field matching; AI values are required to be non-empty unless the explicit local-generation option is enabled; `npm test` passes 11 tests.
 
 ## Risks and blockers
