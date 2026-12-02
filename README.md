@@ -45,6 +45,12 @@ The extension excludes passwords and other sensitive controls by default, shows 
 5. Select **Load unpacked** and choose the extracted folder.
 6. Pin the extension and open it on an HTTP(S) page containing a form.
 
+## Install the local WebAI build
+
+The current WebAI build is published locally at `.tmp/chrome-ai-form-filler-v0.3.0-local.zip`. Extract it, then use **Load unpacked** with the extracted `dist` contents. Alternatively, load `F:\\code\\chrome-ai-form-filler\\dist` directly while developing.
+
+Chrome 138 or newer is required for the built-in WebAI provider. The public GitHub release remains `v0.2.4` until the WebAI build is intentionally promoted to a remote release.
+
 ## Configure a provider
 
 Open the extension settings from the gear button or **Configurar IA**.
