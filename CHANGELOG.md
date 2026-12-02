@@ -9,11 +9,13 @@
 - Structured JSON response constraint for WebAI generation.
 - WebAI default configuration with no API key or endpoint.
 - Chrome 138 minimum version guard for the built-in AI provider.
+- Download progress and model initialization errors are now visible during WebAI generation.
 
 ### Changed
 
 - WebAI generation runs from the popup page because Chrome does not expose the Prompt API to service workers.
 - OpenRouter and OpenAI remain available as external provider alternatives.
+- Apply confirmation now explains that preview values have not changed the page yet and reports when zero fields were applied.
 
 ## 0.2.4 — 2026-11-20
 

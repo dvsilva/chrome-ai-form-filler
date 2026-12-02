@@ -30,11 +30,11 @@ function renderProvider(providerId, selectedModel = settings.model) {
 }
 
 async function checkWebAiAvailability() {
-  if (!globalThis.LanguageModel) return $("provider-status").textContent = "WebAI indisponível neste perfil. Use Chrome 138+ com o Prompt API habilitado.";
+  if (!globalThis.LanguageModel) return $("provider-status").textContent = "WebAI indisponível neste perfil. Use Chrome 138+ e recarregue a extensão em chrome://extensions.";
   try {
     const availability = await globalThis.LanguageModel.availability({ expectedInputs: [{ type: "text" }], expectedOutputs: [{ type: "text" }] });
     const labels = { available: "WebAI pronto para uso local.", downloadable: "WebAI disponível; o modelo será baixado no primeiro uso.", downloading: "WebAI está baixando o modelo local." };
-    $("provider-status").textContent = labels[availability] || `WebAI: ${availability}.`;
+    $("provider-status").textContent = labels[availability] || `WebAI: ${availability}. Consulte chrome://on-device-internals.`;
   } catch (error) {
     $("provider-status").textContent = `WebAI não pôde ser consultado: ${error.message}`;
   }

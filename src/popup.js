@@ -56,7 +56,7 @@ async function generate() {
   try {
     const settings = await getSettings();
     response = settings.providerId === "webai"
-      ? { ok: true, plan: await generatePlan({ settings, instruction: $("instruction").value, fields: chosen, preferLocal: $("prefer-local").checked }) }
+      ? { ok: true, plan: await generatePlan({ settings, instruction: $("instruction").value, fields: chosen, preferLocal: $("prefer-local").checked, onStatus: (status) => message(status) }) }
       : await send("generate", { instruction: $("instruction").value, fields: chosen, preferLocal: $("prefer-local").checked });
   } catch (error) {
     response = { ok: false, error: error.message };
@@ -67,16 +67,21 @@ async function generate() {
   $("plan-section").classList.remove("hidden");
   $("plan-badge").textContent = `${plan.length} alterações`;
   $("plan-list").innerHTML = plan.map((item, index) => `<label class="plan-row"><div class="plan-title"><strong>${escapeHtml(item.label)}</strong><span class="source-badge ${sourceClass(item.source)}">${sourceLabel(item.source)}</span></div><small>${item.generator ? `gerador ${escapeHtml(item.generator)}` : item.reason ? escapeHtml(item.reason) : "resposta direta"} · confiança ${Math.round(item.confidence * 100)}%</small><input data-plan-index="${index}" value="${escapeAttr(item.value)}" aria-label="Valor para ${escapeAttr(item.label)}"></label>`).join("");
-  $("to-apply").disabled = !plan.length; completedSteps.add(2); enableStep(3); setStep(3); message("Revise cada valor. A origem aparece ao lado de cada valor.", "ok");
+  $("to-apply").disabled = !plan.length; completedSteps.add(2); enableStep(3); setStep(3); message("Prévia pronta. Nada foi alterado na página; revise e continue para confirmar.", "ok");
 }
 
 async function apply() {
   const edited = plan.map((item, index) => ({ ...item, value: document.querySelector(`[data-plan-index="${index}"]`)?.value ?? item.value }));
   $("apply").disabled = true; message("Aplicando valores selecionados…");
-  const response = await send("apply", { plan: edited });
+  let response;
+  try { response = await send("apply", { plan: edited }); } catch (error) { response = { ok: false, error: error.message }; }
   if (!response?.ok) { $("apply").disabled = false; return message(response?.error || "Não foi possível aplicar.", "error"); }
   completedSteps.add(4); setStep(4);
-  message(`${response.result.applied} campo(s) preenchido(s). Nenhum formulário foi enviado.`, "ok");
+  if (!response.result.applied) {
+    $("apply").disabled = false;
+    return message("Nenhum campo foi alterado. A página pode ter sido recarregada ou os campos podem estar bloqueados; volte à etapa 01 e inspecione novamente.", "error");
+  }
+  message(`${response.result.applied} campo(s) preenchido(s)${response.result.skipped ? `; ${response.result.skipped} ignorado(s)` : ""}. Nenhum formulário foi enviado.`, "ok");
 }
 
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[char])); }

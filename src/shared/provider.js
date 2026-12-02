@@ -2,9 +2,9 @@ import { buildPrompt, parseJsonResponse, validatePlan, PLAN_RESPONSE_SCHEMA } fr
 import { resolvePlanValues } from "./generator.js";
 import { getProvider } from "./providers.js";
 
-export async function generatePlan({ settings, instruction, fields, preferLocal }) {
+export async function generatePlan({ settings, instruction, fields, preferLocal, onStatus }) {
   const provider = getProvider(settings.providerId);
-  if (provider.id === "webai") return generateWithWebAi({ instruction, fields, preferLocal });
+  if (provider.id === "webai") return generateWithWebAi({ instruction, fields, preferLocal, onStatus });
 
   if (!settings.apiKey) {
     if (!preferLocal) throw new Error("Configure uma chave de API ou ative a geração local.");
@@ -44,17 +44,24 @@ export async function generatePlan({ settings, instruction, fields, preferLocal 
   return resolvePlanValues(validatePlan(parseJsonResponse(raw), fields), { preferLocal });
 }
 
-async function generateWithWebAi({ instruction, fields, preferLocal }) {
+async function generateWithWebAi({ instruction, fields, preferLocal, onStatus = () => {} }) {
   const LanguageModel = globalThis.LanguageModel;
-  if (!LanguageModel) throw new Error("WebAI requer Chrome 138+ com o Prompt API disponível.");
+  if (!LanguageModel) throw new Error("WebAI requer Chrome 138+ com o Prompt API disponível. Recarregue a extensão em chrome://extensions.");
   const modelOptions = { expectedInputs: [{ type: "text" }], expectedOutputs: [{ type: "text" }] };
+  onStatus("Consultando a disponibilidade do modelo local…");
   const availability = await LanguageModel.availability(modelOptions);
-  if (availability === "unavailable") throw new Error("O modelo WebAI não está disponível neste dispositivo ou perfil do Chrome.");
+  if (availability === "unavailable") throw new Error("O modelo WebAI não está disponível. Verifique chrome://on-device-internals e os requisitos de hardware e armazenamento do Chrome.");
+  if (availability === "downloadable") onStatus("O Chrome iniciará o download do modelo local…");
+  if (availability === "downloading") onStatus("O Chrome está baixando o modelo local…");
   const session = await LanguageModel.create({
     ...modelOptions,
+    monitor(monitor) {
+      monitor.addEventListener("downloadprogress", (event) => onStatus("Baixando modelo local: " + Math.round(event.loaded * 100) + "%"));
+    },
     initialPrompts: [{ role: "system", content: buildPrompt({ instruction, fields }) }]
   });
   try {
+    onStatus("Modelo local pronto. Gerando a proposta…");
     const raw = await session.prompt("Retorne agora somente o plano JSON solicitado.", { responseConstraint: PLAN_RESPONSE_SCHEMA });
     return resolvePlanValues(validatePlan(parseJsonResponse(raw), fields), { preferLocal });
   } finally {
